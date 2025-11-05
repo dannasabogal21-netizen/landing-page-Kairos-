@@ -1,0 +1,174 @@
+/* ===================================================
+   ESTILOS GENERALES Y RESET BÁSICO
+   =================================================== */
+* {
+  margin: 0;                        /* Elimina márgenes por defecto */
+  padding: 0;                       /* Elimina relleno por defecto */
+  box-sizing: border-box;          /* Incluye padding y border dentro del tamaño total del elemento */
+  font-family: 'Roboto', sans-serif; /* Fuente principal */
+}
+
+/* ===================================================
+   ESTILO DEL BODY (fondo general y texto)
+   =================================================== */
+body {
+  background-color: #f9f9f9;       /* Color de fondo claro */
+  color: #6d7ba1;                  /* Color de texto principal */
+  line-height: 1.6;                /* Espaciado entre líneas */
+  padding: 10px;                   /* Separación del borde del navegador */
+}
+
+/* ===================================================
+   CABECERA (LOGO Y FONDO ROJO)
+   =================================================== */
+.header {
+  text-align: center;              /* Centra el texto */
+  padding: 5px;                   /* Espaciado interno */
+  background-color: #db1010;       /* Fondo rojo institucional */
+  color: white;                    /* Texto blanco */
+}
+
+.logo {
+  font-size: 1.8em;                /* Tamaño del logo/texto de cabecera */
+}
+
+/* ===================================================
+   SLIDER DE IMÁGENES AUTOMÁTICO
+   =================================================== */
+.slider {
+  width: 100%;                     /* Ocupa todo el ancho disponible */
+  overflow: hidden;                /* Oculta contenido que se sale del contenedor */
+  position: relative;             /* Permite posicionar elementos hijos */
+  margin-bottom: 20px;
+}
+
+.slides img {
+  width: 100%;                     /* Imágenes a ancho completo */
+  display: none;                   /* Ocultas por defecto */
+  transition: opacity 2s ease-in-out; /* Transición suave entre imágenes */
+  border-radius: 10px;            /* Bordes redondeados */
+}
+
+.slides img.active {
+  display: block;                 /* Solo la imagen activa se muestra */
+  opacity: 1;
+}
+
+/* ===================================================
+   BOTONES DE LLAMADO A LA ACCIÓN (CTAs)
+   =================================================== */
+.ctas {
+  display: flex;                  /* Diseño flexible */
+  flex-wrap: wrap;               /* Permite que los botones bajen en móvil */
+  justify-content: center;       /* Centra horizontalmente */
+  gap: 15px;                     /* Espacio entre botones */
+  margin: 30px 0;
+}
+
+.btn {
+  padding: 12px 24px;
+  background-color: #5481c5;     /* Azul principal */
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #e5533d;     /* Cambio de color al pasar el cursor */
+}
+
+/* ===================================================
+   SECCIÓN MULTIMEDIA (VIDEO + IMÁGENES)
+   =================================================== */
+.multimedia {
+  display: grid;                 /* Sistema de grilla */
+  grid-template-columns: 1fr;   /* 1 columna por defecto (móvil) */
+  gap: 20px;                    /* Espacio entre elementos */
+  margin: 20px 0;
+}
+
+.multimedia img,
+.multimedia video {
+  width: 100%;                   /* Adaptación al contenedor */
+  border-radius: 10px;
+}
+
+/* ===================================================
+   FORMULARIO DE CONTACTO
+   =================================================== */
+.formulario {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+.formulario h2 {
+  margin-bottom: 15px;
+  color: #333;
+  text-align: center;
+}
+
+.formulario form {
+  display: flex;
+  flex-direction: column;        /* Elementos en columna */
+  gap: 15px;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* ===================================================
+   PIE DE PÁGINA
+   =================================================== */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #db1010;
+  color: white;
+  margin-top: 40px;
+}
+
+/* ===================================================
+   MEDIA QUERIES (ADAPTABILIDAD A DISPOSITIVOS)
+   =================================================== */
+
+/* Pantallas mayores a 600px */
+@media (min-width: 600px) {
+  .logo {
+    font-size: 2em;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+  }
+}
+
+/* Pantallas mayores a 768px */
+@media (min-width: 768px) {
+  .multimedia {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas para tablets */
+  }
+
+  .ctas {
+    justify-content: space-evenly;
+  }
+}
+
+/* Pantallas mayores a 992px */
+@media (min-width: 992px) {
+  .multimedia {
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas para escritorio */
+  }
+}
